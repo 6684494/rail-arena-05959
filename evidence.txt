@@ -1,0 +1,64 @@
+《轨道拳馆》参考实现复测
+Windows x64 · Godot 4.4.1 Standard · Compatibility · 无窗口规则检测
+下列为执行命令和输出。DEFENCE、MIRROR、ANCHOR 和 PAIR 列的读法见 playtest.md。
+
+> node --version
+v24.24.0
+> Godot --version
+4.4.1.stable.official.49a5bc7b6
+> node verify.cjs --mutations
+PASS offline main scene starter
+PASS offline main scene reference
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+DEFENCE [[0,4,7,90,0,13,0],[0,4,8,100,0,0,1],[0,4,11,100,3,0,1],[0,4,12,100,4,0,1],[0,4,17,100,9,0,1],[0,4,18,100,10,0,1],[0,8,7,90,7,7,0],[0,8,8,90,8,7,0],[0,8,11,90,11,7,0],[0,8,12,90,12,7,0],[0,8,17,90,17,7,0],[0,8,18,90,18,7,0],[1,4,7,85,7,10,0],[1,4,8,85,8,10,0],[1,4,11,85,11,10,0],[1,4,12,85,12,10,0],[1,4,17,85,17,10,0],[1,4,18,85,18,10,0],[1,8,7,85,0,16,0],[1,8,8,85,0,16,0],[1,8,11,85,0,16,0],[1,8,12,100,0,0,1],[1,8,17,100,5,0,1],[1,8,18,100,6,0,1],[2,4,7,70,0,20,0],[2,4,8,70,0,20,0],[2,4,11,70,0,20,0],[2,4,12,70,0,20,0],[2,4,17,70,0,20,0],[2,4,18,100,0,0,1],[2,8,7,70,7,14,0],[2,8,8,70,8,14,0],[2,8,11,70,11,14,0],[2,8,12,70,12,14,0],[2,8,17,70,17,14,0],[2,8,18,70,18,14,0]]
+MIRROR [9500,323,16]
+ANCHOR [8,9,10,11,12,13,14,15,72,73,74,75,76,77,78,79,88,89,90,91,92,93,94,95,104,105,106,107,108,109,110,111,120,121,122,123,124,125,126,127]
+PAIR [372,30,0,"青方胜","击倒",3]
+PAIR [96,100,100,"橙方胜","出界",0]
+INPUT [90, 85, 849]
+RESULT checks=324 failures=0
+PASS independent table 36 defence states, 40 / 128 masks survived, 9500 mirrored steps
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+REPORT [96,101,116,140,166,186,217,240,255,277,300,315,353,372]
+CLOCK 1800 frames, 12 brakes, 13 event rows, draw
+BONUS checks=102 failures=0
+PASS reference automated checks
+PASS unfinished starter rejected by evaluator
+REJECTED early straight / FAIL R2 windup cost 0
+REJECTED same punch hits twice / FAIL R2 no repeat in range
+REJECTED cannot hit exact reach / FAIL R2 reach/active 0
+REJECTED sweep blocks high / FAIL R3 break or wrong height
+REJECTED meter overdraw / FAIL R2 charge requires two
+REJECTED guard break stun / FAIL R3 break or wrong height
+REJECTED no simultaneous damage / FAIL R4 double knockout
+REJECTED late brake / FAIL R5 brake input 0
+REJECTED bracing needs seven / FAIL R5 anchor resource
+REJECTED no anchor cost / FAIL R5 anchor resource
+REJECTED touch is out / FAIL R4 boundary inclusive
+REJECTED terminal advances / FAIL R4 frozen scoreboard
+Mutation guards 12/12 rejected by behavior assertions
+exit 0
+
+原始作答工程负例
+> node verify.cjs starter
+PASS offline main scene starter
+PASS offline main scene reference
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+
+FAIL R1 movement or unfinished solution
+Incomplete submission. Review the first failed requirement above.
+exit 1
+
+实际渲染
+Godot 4.4.1 原生窗口 1152 × 720。控制器选择两组演练并逐帧回放。在渲染完成后读取游戏视口，未采集桌面。
+captures/start.png     初始帧
+captures/braced.png    F 第 96 帧，青方横坐标 222，橙方 326
+captures/drive.png     F 第 140 帧，冲锋命中，橙方剩 50 生命
+captures/book.png      F 第 140 帧，战报第一页
+captures/finish.png    F 第 372 帧，青方击倒对手
+captures/fall.png      G 第 96 帧，青方越过左线 34
+JOURNAL [{"contact":"青 · 稳住车身  /  橙 · 向左滑","end":"","life":[100,100],"n":96,"points":[222,326],"stamina":[54,60]},{"contact":"青 · 直拳 −10","end":"","life":[100,90],"n":101,"points":[222,352],"stamina":[42,42]},{"contact":"青 · 直拳 −10","end":"","life":[100,80],"n":116,"points":[228,378],"stamina":[32,36]},{"contact":"青 · 冲锋拳 −30","end":"","life":[100,50],"n":140,"points":[299,539],"stamina":[14,38]},{"contact":"橙 · 直拳 −10","end":"","life":[90,50],"n":166,"points":[309,497],"stamina":[26,40]},{"contact":"橙 · 扫腿 −15","end":"","life":[75,50],"n":186,"points":[329,491],"stamina":[38,24]},{"contact":"橙 · 扫腿 −15","end":"","life":[60,50],"n":217,"points":[348,504],"stamina":[60,18]},{"contact":"青 · 直拳 −10  /  青 · 向右滑  /  橙 · 向右滑","end":"","life":[60,40],"n":240,"points":[458,588],"stamina":[48,34]},{"contact":"青 · 直拳 −10","end":"","life":[60,30],"n":255,"points":[450,580],"stamina":[38,50]},{"contact":"橙 · 扫腿 −15","end":"","life":[45,30],"n":277,"points":[444,600],"stamina":[20,42]},{"contact":"青 · 直拳 −10","end":"","life":[45,20],"n":300,"points":[482,612],"stamina":[24,32]},{"contact":"青 · 直拳 −10","end":"","life":[45,10],"n":315,"points":[474,604],"stamina":[14,48]},{"contact":"橙 · 扫腿 −15","end":"","life":[30,10],"n":353,"points":[456,612],"stamina":[60,42]},{"contact":"青 · 直拳 −10   击倒","end":"青方胜","life":[30,0],"n":372,"points":[462,614],"stamina":[48,50]}]
+PASS guide, timeline, bracing, drive, 2 journal pages, slow, KO, fall, restore true
